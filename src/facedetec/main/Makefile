@@ -15,9 +15,9 @@ RANLIB=${CROSS_COMPILE}ranlib
 
 
 
-TARGET=runAI # define the name of the executable
+TARGET=runAI # define the name of the executable ./../net/src/*.cpp ../../http/src/*.cpp ../../net/uv_multiplex/src/*.cpp ../../http_parser/*.cpp  
 
-SOURCES=$(wildcard *.cpp ../src/*.cpp ../../base/src/*.cpp   )
+SOURCES=$(wildcard *.cpp ../src/*.cpp ../../base/src/*.cpp ../../base/token/*.cpp ./../net/src/*.cpp ../../http/src/*.cpp ../../net/uv_multiplex/src/*.cpp ../../http_parser/*.cpp    )
 #../../libuv/src/*.cpp ../../libuv/src/unix/*.cpp
 CXXFLAGS   +=  -O3 -std=c++11  -DNDEBUG
 
