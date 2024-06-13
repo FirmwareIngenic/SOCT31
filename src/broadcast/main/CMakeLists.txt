@@ -27,7 +27,7 @@ SET(xstore "${NVR}/xStore")
 
 
 
-file(GLOB SOURCES "*.cpp" "../src/*.cpp" "../src/x64/*.cpp" "../../libuv/src/*.cpp" "../../libuv/src/unix/*.cpp" "../../base/src/*.cpp"  "../../net/src/*.cpp" "../../http/src/*.cpp" "../../http_parser/*.cpp" "../../facedetec/src/configuration.cpp" "../../signal/src/*.cpp" )
+file(GLOB SOURCES "*.cpp" "../src/*.cpp" "../src/x64/*.cpp" "../../base/src/*.cpp"  "../../net/src/*.cpp" "../../http/src/*.cpp" "../../http_parser/*.cpp" "../../facedetec/src/configuration.cpp" "../../signal/src/*.cpp" )
 
 
 
@@ -65,7 +65,7 @@ target_compile_features(runWebrtc PRIVATE cxx_std_11)
 #target_link_directories(runWebrtc PRIVATE ${xstore}/appliance/build/root/usr/lib64/ ${NVR}/deliverables/staging/rootfs/opt/americandynamics/venvr/lib/ /opt/intel/mediasdk/lib64 /opt/intel/mediasdk/lib/lin_x64)
 
 target_link_libraries(runWebrtc PRIVATE jingle_peerconnection_so  rnnoise
-    srtp   usrsctp  event    absl::optional    absl::variant    absl::strings
+    srtp   usrsctp  event    absl::optional    absl::variant    absl::strings uv
     pffft pthread m dl z  ${SSL_LIB}/libssl.a ${SSL_LIB}/libcrypto.a  )
 
 
@@ -73,7 +73,9 @@ target_link_libraries(runWebrtc PRIVATE jingle_peerconnection_so  rnnoise
 
 
 add_subdirectory(webrtc)
+add_subdirectory(libuv)
 
+set(CMAKE_BUILD_TYPE MinSizeRel)
 
 if (CMAKE_BUILD_TYPE STREQUAL "MinSizeRel")
     target_compile_options(runWebrtc PRIVATE -Os -flto -s -Wl,-s -Wl,--gc-sections)
