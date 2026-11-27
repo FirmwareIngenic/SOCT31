@@ -1,8 +1,10 @@
 # High performing AI for Face Detection for Ingenic T31 chipset. 
 
 Size of webrtc is around 3 MB. Size of the firmware is around 5 Mb. With RTCP feedback, REMB and Transport-CC congestion control, IR CUT, Night vision, QR scanning, GOP varies from 64 to 800 
+# TO build Firmware only
+Check [Readme.md](https://github.com/FirmwareIngenic/SOCT31/blob/withOPenSSL/firmware/Readme.md).
 
-# TO build
+# TO build Software 
 sudo bash 
 
 Take ubuntu 18.04 LTS
